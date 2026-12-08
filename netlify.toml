@@ -11,3 +11,9 @@
 [build.environment]
   # Payload 3.94 needs Node 22.23.5+ or 24.22.3+.
   NODE_VERSION = "24"
+  # Netlify blocks a deploy if a value saved as a secret appears in the
+  # build. These two are public by design (the Cloudinary cloud name is in
+  # every image link; the site URL is built into the pages), so they are
+  # excluded. The real secrets (API secret and key, database strings,
+  # PAYLOAD_SECRET) are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "CLOUDINARY_CLOUD_NAME,NEXT_PUBLIC_SITE_URL"
