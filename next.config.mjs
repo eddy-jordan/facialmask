@@ -3,11 +3,14 @@ import { withPayload } from '@payloadcms/next/withPayload'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    // Payload already resizes every upload to WebP (640px card + 1600px full)
-    // and R2 serves them from Cloudflare's network with free egress. Running
-    // them through the host's image optimiser again would only spend
-    // bandwidth credits on Netlify's free plan.
-    unoptimized: true,
+    // Photos are resized by Cloudinary (see src/lib/imageLoader.ts), not by
+    // the host's image optimiser, which would spend Netlify credits.
+    loader: 'custom',
+    loaderFile: './src/lib/imageLoader.ts',
+    // A short list of widths keeps the number of Cloudinary versions per
+    // photo (each counts toward the free plan's transformations) small.
+    deviceSizes: [640, 828, 1080, 1600],
+    imageSizes: [96, 160, 256, 384],
   },
 }
 

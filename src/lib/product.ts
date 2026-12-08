@@ -20,10 +20,8 @@ export function mainImage(product: Product): Media | null {
   return asObject<Media>(product.images?.[0])
 }
 
-export function mainImageUrl(product: Product, size: 'card' | 'full' = 'card'): string | null {
-  const m = mainImage(product)
-  if (!m) return null
-  return (size === 'card' ? m.sizes?.card?.url : null) || m.url || null
+export function mainImageUrl(product: Product): string | null {
+  return mainImage(product)?.url || null
 }
 
 /** The plain, serialisable subset of a product that the cart stores. */

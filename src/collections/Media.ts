@@ -1,5 +1,15 @@
 import type { CollectionConfig } from 'payload'
 
+import { cloudinaryTransform } from '../lib/cloudinary'
+
+/** Photo formats every browser can show (Cloudinary converts on delivery). */
+export const PHOTO_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+
+/**
+ * Product photos. In production they are stored on Cloudinary (see
+ * src/storage/cloudinary), which resizes them and serves WebP/AVIF on the fly,
+ * so Payload keeps just the original and generates no sizes of its own.
+ */
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: { group: 'Content' },
@@ -15,18 +25,8 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
-    mimeTypes: ['image/*'],
-    formatOptions: { format: 'webp', options: { quality: 82 } },
-    resizeOptions: { width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true },
-    imageSizes: [
-      {
-        name: 'card',
-        width: 640,
-        height: 640,
-        fit: 'cover',
-        formatOptions: { format: 'webp', options: { quality: 80 } },
-      },
-    ],
-    adminThumbnail: 'card',
+    mimeTypes: PHOTO_MIME_TYPES,
+    adminThumbnail: ({ doc }) =>
+      typeof doc.url === 'string' ? cloudinaryTransform(doc.url, 'c_fill,w_240,h_240,f_auto,q_auto') : null,
   },
 }

@@ -196,7 +196,7 @@ export default async function HomePage() {
                   <div className="glass-dark absolute -bottom-6 -right-4 h-[85%] w-[52%] rotate-6 rounded-[1.75rem] p-1.5 transition duration-500 group-hover:rotate-3 group-hover:scale-105">
                     <div className="relative h-full overflow-hidden rounded-[1.35rem]">
                     <ProductVisual
-                      src={img?.sizes?.card?.url || img?.url}
+                      src={img?.url}
                       alt={img?.alt || ''}
                       kind={isSupplement ? 'supplement' : 'skincare'}
                       sizes="(min-width: 640px) 25vw, 50vw"

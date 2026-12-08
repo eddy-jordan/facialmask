@@ -1,5 +1,6 @@
 import * as migration_20261208_063742_initial from './20261208_063742_initial';
 import * as migration_20261208_065551_media_storage_prefix from './20261208_065551_media_storage_prefix';
+import * as migration_20261208_071442_cloudinary_media from './20261208_071442_cloudinary_media';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261208_065551_media_storage_prefix.up,
     down: migration_20261208_065551_media_storage_prefix.down,
-    name: '20261208_065551_media_storage_prefix'
+    name: '20261208_065551_media_storage_prefix',
+  },
+  {
+    up: migration_20261208_071442_cloudinary_media.up,
+    down: migration_20261208_071442_cloudinary_media.down,
+    name: '20261208_071442_cloudinary_media'
   },
 ];

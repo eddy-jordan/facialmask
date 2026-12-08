@@ -1,18 +1,18 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
-import { Media } from './collections/Media'
+import { Media, PHOTO_MIME_TYPES } from './collections/Media'
 import { Orders } from './collections/Orders'
 import { Products } from './collections/Products'
 import { Users } from './collections/Users'
 import { StoreSettings } from './globals/StoreSettings'
+import { cloudinaryStorage } from './storage/cloudinary'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -29,9 +29,13 @@ const db = databaseUrl.startsWith('postgres')
   ? postgresAdapter({ pool: { connectionString: databaseUrl }, push: false })
   : sqliteAdapter({ client: { url: databaseUrl } })
 
-// Cloudflare R2 (S3-compatible) photo storage, switched on by its env vars.
-const r2PublicUrl = (process.env.S3_PUBLIC_URL || '').replace(/\/$/, '')
-const r2Enabled = Boolean(process.env.S3_BUCKET && process.env.S3_ENDPOINT && r2PublicUrl)
+// Cloudinary photo storage, switched on by its env vars.
+const cloudinary = {
+  cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
+  apiKey: process.env.CLOUDINARY_API_KEY || '',
+  apiSecret: process.env.CLOUDINARY_API_SECRET || '',
+}
+const cloudinaryEnabled = Boolean(cloudinary.cloudName && cloudinary.apiKey && cloudinary.apiSecret)
 
 export default buildConfig({
   admin: {
@@ -54,36 +58,20 @@ export default buildConfig({
   db,
   sharp,
   plugins: [
-    // Product photos live in Cloudflare R2 in production (the host's
-    // filesystem is read-only); locally, without S3_* variables, they are
-    // stored in ./media.
-    s3Storage({
-      enabled: r2Enabled,
-      // Keep the media table identical whether or not R2 is switched on, so
-      // local dev, migrations and production all share one schema.
-      alwaysInsertFields: true,
-      // Upload straight from the admin's browser to R2. Photos never pass
-      // through a serverless function, so its ~6 MB request limit can't
-      // reject large phone photos. Needs a CORS rule on the bucket (README).
-      clientUploads: true,
-      collections: {
-        media: {
-          // Serve images straight from R2's public URL rather than through
-          // Payload: faster, and it uses none of the host's bandwidth quota.
-          disablePayloadAccessControl: true,
-          generateFileURL: ({ filename, prefix }) =>
-            `${r2PublicUrl}/${prefix ? `${prefix}/` : ''}${filename}`,
-        },
-      },
-      bucket: process.env.S3_BUCKET || '',
-      config: {
-        endpoint: process.env.S3_ENDPOINT,
-        region: 'auto',
-        credentials: {
-          accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
-          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
-        },
-      },
+    // Product photos live on Cloudinary in production (the host's filesystem
+    // is read-only); locally, without CLOUDINARY_* variables, they are stored
+    // in ./media.
+    cloudinaryStorage({
+      ...cloudinary,
+      enabled: cloudinaryEnabled,
+      collections: [Media.slug],
+      folder: 'thefacialmask-store',
+      allowedMimeTypes: PHOTO_MIME_TYPES,
+      // Cloudinary's free plan accepts images up to 10 MB.
+      maxFileSize: 10 * 1024 * 1024,
+      // Store at most 2000px on the long side: plenty for zoomed product
+      // photos, and a fraction of a full phone photo's storage.
+      incomingTransformation: 'c_limit,w_2000,h_2000',
     }),
   ],
 })

@@ -4,10 +4,8 @@
 [build]
   # 1. Apply any new database migrations to Neon over the DIRECT connection
   #    (MIGRATION_DATABASE_URL), falling back to DATABASE_URL.
-  # 2. Regenerate the admin import map with the real R2 settings, so the
-  #    direct-to-R2 photo uploader is always registered in production.
-  # 3. Build the site.
-  command = "DATABASE_URL=${MIGRATION_DATABASE_URL:-$DATABASE_URL} npx payload migrate && npx payload generate:importmap && npm run build"
+  # 2. Build the site.
+  command = "DATABASE_URL=${MIGRATION_DATABASE_URL:-$DATABASE_URL} npx payload migrate && npm run build"
   publish = ".next"
 
 [build.environment]

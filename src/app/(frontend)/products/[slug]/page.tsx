@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const product = await getProductBySlug(slug)
   if (!product) return {}
-  const image = mainImageUrl(product, 'full')
+  const image = mainImageUrl(product)
   return {
     title: product.brand ? `${product.brand} ${product.name}` : product.name,
     description: product.shortDescription || `Buy authentic ${product.name} in Ghana.`,

@@ -14,7 +14,7 @@ Weija Westhills Mall area, Accra. Nationwide delivery and in-store pickup.
 | CMS/admin  | Payload CMS 3, running inside the same Next.js app at `/admin` |
 | Styling    | Tailwind CSS v4, brand palette in `src/app/(frontend)/globals.css` |
 | Database   | SQLite file locally, Postgres on Neon in production            |
-| Images     | Local `./media` folder in dev, Cloudflare R2 in production     |
+| Images     | Local `./media` folder in dev, Cloudinary in production        |
 | Hosting    | Netlify (free plan; commercial use allowed)                    |
 
 ## How ordering works
@@ -79,7 +79,7 @@ Production runs on three free services:
 | ------- | ---- | -------------------------------------- |
 | Netlify | Hosting, serverless functions, CDN | 300 credits / month |
 | Neon | Postgres database | Free plan |
-| Cloudflare R2 | Product photos | 10 GB storage, free downloads |
+| Cloudinary | Product photos, resized on the fly | 25 credits per rolling 30 days, no card |
 
 ### Netlify's credit budget (important)
 
@@ -90,8 +90,9 @@ production deploy costs 15 credits, bandwidth 20 per GB, serverless compute
 
 - caches pages on the CDN (re-rendered every 10 minutes, or immediately when
   the owner saves something), so most visits never run a function;
-- serves photos from R2, not Netlify, so they use no Netlify bandwidth;
-- skips Netlify's image optimiser (Payload already resizes to WebP).
+- serves photos from Cloudinary, not Netlify, so they use no Netlify bandwidth;
+- skips Netlify's image optimiser: Cloudinary resizes photos and picks
+  WebP/AVIF per browser instead.
 
 **Batch your changes**: every push to `main` is a production deploy (15
 credits). Preview deploys of other branches are free. Watch usage under
@@ -115,32 +116,29 @@ npx payload migrate
 Postgres never uses dev-mode schema push (`push: false` in
 `payload.config.ts`), so migrations are the only way the live schema changes.
 
-### 2. Photo storage (Cloudflare R2)
+### 2. Photo storage (Cloudinary)
 
-1. In the Cloudflare dashboard → R2, create a bucket, e.g. `facialmask-media`.
-2. Bucket → Settings → **Public access**: enable the `r2.dev` URL (fine for
-   testing; Cloudflare rate-limits it). For launch, connect a **custom
-   domain** such as `media.<store-domain>` (the domain must use Cloudflare
-   DNS) and use that instead.
-3. Bucket → Settings → **CORS policy**, so the admin can upload directly:
-   ```json
-   [
-     {
-       "AllowedOrigins": ["https://<your-site>.netlify.app", "https://<store-domain>"],
-       "AllowedMethods": ["PUT", "GET"],
-       "AllowedHeaders": ["*"],
-       "MaxAgeSeconds": 3600
-     }
-   ]
-   ```
-4. R2 → **Manage API tokens** → create a token with *Object Read & Write* on
-   that bucket. Note the Access Key ID, Secret Access Key and the S3 endpoint
-   (`https://<ACCOUNT_ID>.r2.cloudflarestorage.com`).
+1. Sign up at cloudinary.com (free plan, no card). Note the **cloud name**
+   on the dashboard.
+2. Settings → **API Keys**: copy the **API key** and **API secret**.
+
+That's all: no bucket, CORS rule or custom domain is needed. The adapter in
+`src/storage/cloudinary` (Payload has no official Cloudinary adapter) uploads
+from the admin's browser straight to Cloudinary using a short-lived signature
+from the site, stores photos under the `thefacialmask-store/` folder at most
+2000px on the long side, and deletes them from Cloudinary when they are
+deleted in the admin. The storefront requests each photo at the width it is
+shown (`src/lib/imageLoader.ts`).
+
+Free-plan budget: 1 credit = 1 GB stored, 1 GB delivered or 1,000
+transformations (each new photo width counts once, then it is cached). Usage
+is on the Cloudinary dashboard; going over gets an email asking to upgrade.
+Photos must be JPG, PNG, WebP or AVIF, up to 10 MB.
 
 ### 3. Netlify site
 
 1. Add new project → Import from GitHub → `eddy-jordan/facialmask`. Build
-   settings come from `netlify.toml` (Node 24; migrations, import map, build).
+   settings come from `netlify.toml` (Node 24; migrations, then build).
 2. Environment variables (Site configuration → Environment variables):
 
    | Variable | Value |
@@ -149,17 +147,11 @@ Postgres never uses dev-mode schema push (`push: false` in
    | `DATABASE_URL` | Neon **pooled** string (`NEON_POOLED_URL`) |
    | `MIGRATION_DATABASE_URL` | Neon **direct** string (`NEON_DIRECT_URL`) |
    | `NEXT_PUBLIC_SITE_URL` | `https://<your-site>.netlify.app`, later the real domain |
-   | `S3_BUCKET` | R2 bucket name |
-   | `S3_ENDPOINT` | `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` |
-   | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | From the R2 API token |
-   | `S3_PUBLIC_URL` | The bucket's public URL (r2.dev or custom domain), no trailing slash |
+   | `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+   | `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Cloudinary → Settings → API Keys |
 
 3. Deploy. Then open `/admin` on the live site, create the owner's account
    and add the real products and photos there.
-
-Changing `S3_PUBLIC_URL` later (r2.dev → custom domain) only needs a
-redeploy for new uploads; photos uploaded before the switch keep their old
-address in the database.
 
 ## Project layout
 
@@ -172,5 +164,6 @@ src/
   components/           Header, Footer, ProductCard, cart drawer, etc.
   lib/                  queries, price/phone formatting, product helpers
   seed/                 placeholder data (npm run seed)
+  storage/cloudinary/   Cloudinary storage adapter for product photos
   payload.config.ts     CMS config: DB adapter is picked from DATABASE_URL
 ```
