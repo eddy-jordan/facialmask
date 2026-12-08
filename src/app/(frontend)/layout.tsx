@@ -14,9 +14,13 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 
 import './globals.css'
 
-// Content comes from the CMS and changes whenever the owner edits it, so pages
-// render per request instead of being frozen at build time.
-export const dynamic = 'force-dynamic'
+// Pages are cached and re-rendered at most every 10 minutes, and immediately
+// whenever the owner saves a product, category or store setting in the admin
+// (see hooks/revalidateSite.ts). Most visits are then served straight from the
+// CDN cache: faster for customers on mobile data, and far fewer serverless
+// function runs on the host's free plan. Pages that read the URL's query
+// string (shop search and filters) still render per request automatically.
+export const revalidate = 600
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' })
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' })

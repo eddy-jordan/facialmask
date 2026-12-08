@@ -13,9 +13,9 @@ Weija Westhills Mall area, Accra. Nationwide delivery and in-store pickup.
 | Framework  | Next.js 16 (App Router), TypeScript                            |
 | CMS/admin  | Payload CMS 3, running inside the same Next.js app at `/admin` |
 | Styling    | Tailwind CSS v4, brand palette in `src/app/(frontend)/globals.css` |
-| Database   | SQLite file locally, Postgres (Neon / Supabase) in production  |
-| Images     | Local `./media` folder in dev, Vercel Blob in production       |
-| Hosting    | Vercel                                                         |
+| Database   | SQLite file locally, Postgres on Neon in production            |
+| Images     | Local `./media` folder in dev, Cloudflare R2 in production     |
+| Hosting    | Netlify (free plan; commercial use allowed)                    |
 
 ## How ordering works
 
@@ -71,33 +71,95 @@ Everything is edited at `/admin`:
 The 15 seeded products are **placeholders** (their details say so). Delete or
 replace them with the real catalogue before launch.
 
-## Deploying to Vercel
+## Deploying to Netlify
 
-1. **Database** (done): Neon project `facialmask`, region AWS Europe
-   (Frankfurt). Connection strings live in the gitignored `.env.neon.local`
-   (`NEON_POOLED_URL` for the site, `NEON_DIRECT_URL` for migrations), with
-   `sslmode=verify-full`.
-2. **Migrations**: the initial migration is in `src/migrations` and has been
-   applied to Neon. After changing any collection or global, create and apply
-   a new one against the direct connection:
-   ```sh
-   export DATABASE_URL="$(sed -n 's/^NEON_DIRECT_URL=//p' .env.neon.local)"
-   npx payload migrate:create <name>
-   npx payload migrate
+Production runs on three free services:
+
+| Service | Role | Free allowance (check current pricing) |
+| ------- | ---- | -------------------------------------- |
+| Netlify | Hosting, serverless functions, CDN | 300 credits / month |
+| Neon | Postgres database | Free plan |
+| Cloudflare R2 | Product photos | 10 GB storage, free downloads |
+
+### Netlify's credit budget (important)
+
+On the free plan everything draws from 300 credits a month, and **when they
+run out the site is paused until the next month**. Current rates: a
+production deploy costs 15 credits, bandwidth 20 per GB, serverless compute
+10 per GB-hour, and 10,000 requests 2. To stay well inside it, the site:
+
+- caches pages on the CDN (re-rendered every 10 minutes, or immediately when
+  the owner saves something), so most visits never run a function;
+- serves photos from R2, not Netlify, so they use no Netlify bandwidth;
+- skips Netlify's image optimiser (Payload already resizes to WebP).
+
+**Batch your changes**: every push to `main` is a production deploy (15
+credits). Preview deploys of other branches are free. Watch usage under
+Netlify → Billing.
+
+### 1. Database (Neon), done
+
+Neon project `facialmask`. Connection strings live in the gitignored
+`.env.neon.local` (`NEON_POOLED_URL` for the site, `NEON_DIRECT_URL` for
+migrations), with `sslmode=verify-full`. Migrations in `src/migrations` are
+applied automatically by each Netlify build. To change the schema (any
+collection or global edit), create a new migration against the direct
+connection and commit it:
+
+```sh
+export DATABASE_URL="$(sed -n 's/^NEON_DIRECT_URL=//p' .env.neon.local)"
+npx payload migrate:create <name>
+npx payload migrate
+```
+
+Postgres never uses dev-mode schema push (`push: false` in
+`payload.config.ts`), so migrations are the only way the live schema changes.
+
+### 2. Photo storage (Cloudflare R2)
+
+1. In the Cloudflare dashboard → R2, create a bucket, e.g. `facialmask-media`.
+2. Bucket → Settings → **Public access**: enable the `r2.dev` URL (fine for
+   testing; Cloudflare rate-limits it). For launch, connect a **custom
+   domain** such as `media.<store-domain>` (the domain must use Cloudflare
+   DNS) and use that instead.
+3. Bucket → Settings → **CORS policy**, so the admin can upload directly:
+   ```json
+   [
+     {
+       "AllowedOrigins": ["https://<your-site>.netlify.app", "https://<store-domain>"],
+       "AllowedMethods": ["PUT", "GET"],
+       "AllowedHeaders": ["*"],
+       "MaxAgeSeconds": 3600
+     }
+   ]
    ```
-   then commit the new files. Postgres never uses dev-mode schema push
-   (`push: false` in `payload.config.ts`), so migrations are the only way the
-   live schema changes.
-3. **Vercel project**: import the repo, then set environment variables:
-   - `PAYLOAD_SECRET`: a long random string (not the local one)
-   - `DATABASE_URL`: the Neon **pooled** connection string (`NEON_POOLED_URL`)
-   - `NEXT_PUBLIC_SITE_URL`: the live URL, e.g. `https://thefacialmaskstore.com`
-   - `BLOB_READ_WRITE_TOKEN`: create a Blob store under Vercel → Storage and
-     connect it to the project (this sets the token automatically)
-4. Set the **Build Command** to `npx payload migrate && npm run build`, and the
-   Node.js version to 24.x in Project Settings.
-5. After the first deploy, open `/admin` on the live site to create the owner's
-   account, then add products.
+4. R2 → **Manage API tokens** → create a token with *Object Read & Write* on
+   that bucket. Note the Access Key ID, Secret Access Key and the S3 endpoint
+   (`https://<ACCOUNT_ID>.r2.cloudflarestorage.com`).
+
+### 3. Netlify site
+
+1. Add new project → Import from GitHub → `eddy-jordan/facialmask`. Build
+   settings come from `netlify.toml` (Node 24; migrations, import map, build).
+2. Environment variables (Site configuration → Environment variables):
+
+   | Variable | Value |
+   | -------- | ----- |
+   | `PAYLOAD_SECRET` | New long random string (not the local one) |
+   | `DATABASE_URL` | Neon **pooled** string (`NEON_POOLED_URL`) |
+   | `MIGRATION_DATABASE_URL` | Neon **direct** string (`NEON_DIRECT_URL`) |
+   | `NEXT_PUBLIC_SITE_URL` | `https://<your-site>.netlify.app`, later the real domain |
+   | `S3_BUCKET` | R2 bucket name |
+   | `S3_ENDPOINT` | `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` |
+   | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | From the R2 API token |
+   | `S3_PUBLIC_URL` | The bucket's public URL (r2.dev or custom domain), no trailing slash |
+
+3. Deploy. Then open `/admin` on the live site, create the owner's account
+   and add the real products and photos there.
+
+Changing `S3_PUBLIC_URL` later (r2.dev → custom domain) only needs a
+redeploy for new uploads; photos uploaded before the switch keep their old
+address in the database.
 
 ## Project layout
 
