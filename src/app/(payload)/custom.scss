@@ -1,0 +1,13 @@
+// Brand the admin panel in The Facialmask Store's plum purple.
+:root {
+  --theme-success-500: #7129a0;
+  --theme-success-600: #5a1f80;
+  --theme-success-400: #8a3fbf;
+  --theme-success-100: #f0e6fa;
+  --theme-success-50: #f9f4fd;
+}
+
+.btn--style-primary {
+  --bg-color: #5a1f80;
+  --hover-bg: #42175f;
+}
