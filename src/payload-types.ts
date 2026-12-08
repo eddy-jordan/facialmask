@@ -149,6 +149,19 @@ export interface Product {
    */
   images?: (number | Media)[] | null;
   /**
+   * Photos already in your Cloudinary account: open the photo in Cloudinary, click "Copy URL" and paste it here. Shown after any uploaded images above (if there are none, the first link is the main photo).
+   */
+  imageLinks?:
+    | {
+        url: string;
+        /**
+         * Optional. What the photo shows; the product name is used if empty.
+         */
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * One or two sentences shown near the price.
    */
   shortDescription?: string | null;
@@ -415,6 +428,13 @@ export interface ProductsSelect<T extends boolean = true> {
   compareAtPrice?: T;
   size?: T;
   images?: T;
+  imageLinks?:
+    | T
+    | {
+        url?: T;
+        alt?: T;
+        id?: T;
+      };
   shortDescription?: T;
   description?: T;
   howToUse?: T;

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { formatSlug } from '../hooks/formatSlug'
+import { isCloudinaryUrl } from '../lib/cloudinary'
 import { revalidateSite } from '../hooks/revalidateSite'
 
 export const SKIN_TYPES = [
@@ -83,6 +84,46 @@ export const Products: CollectionConfig = {
       relationTo: 'media',
       hasMany: true,
       admin: { description: 'The first image is the main photo.' },
+    },
+    {
+      name: 'imageLinks',
+      label: 'Image links (from Cloudinary)',
+      type: 'array',
+      labels: { singular: 'Image link', plural: 'Image links' },
+      admin: {
+        description:
+          'Photos already in your Cloudinary account: open the photo in Cloudinary, click "Copy URL" and paste it here. Shown after any uploaded images above (if there are none, the first link is the main photo).',
+        initCollapsed: false,
+      },
+      fields: [
+        {
+          name: 'url',
+          label: 'Cloudinary link',
+          type: 'text',
+          required: true,
+          admin: {
+            placeholder: 'https://res.cloudinary.com/…/image/upload/…',
+            components: { Field: '/components/admin/CloudinaryLinkField#CloudinaryLinkField' },
+          },
+          hooks: {
+            beforeValidate: [({ value }) => (typeof value === 'string' ? value.trim() : value)],
+          },
+          validate: (value: string | null | undefined) => {
+            const url = typeof value === 'string' ? value.trim() : ''
+            if (!url) return 'Paste the photo link from Cloudinary.'
+            if (!isCloudinaryUrl(url)) {
+              return 'This must be a Cloudinary image link: it starts with https://res.cloudinary.com/ and contains /image/upload/. In Cloudinary, open the photo and click "Copy URL".'
+            }
+            return true
+          },
+        },
+        {
+          name: 'alt',
+          label: 'Description',
+          type: 'text',
+          admin: { description: 'Optional. What the photo shows; the product name is used if empty.' },
+        },
+      ],
     },
     {
       name: 'shortDescription',

@@ -10,10 +10,9 @@ import { ProductGallery } from '@/components/ProductGallery'
 import { ProductGrid } from '@/components/ProductCard'
 import { Reveal } from '@/components/Reveal'
 import { whatsappLink } from '@/lib/format'
-import { mainImageUrl, productCategory, productKind, toCartItem } from '@/lib/product'
+import { mainImageUrl, productCategory, productImages, productKind, toCartItem } from '@/lib/product'
 import { getProductBySlug, getProducts, getSettings } from '@/lib/queries'
 import { SITE_URL } from '@/lib/site'
-import type { Media } from '@/payload-types'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -47,9 +46,7 @@ export default async function ProductPage({ params }: Props) {
     ? await getProducts({ category: category.slug ?? undefined, excludeId: product.id, limit: 4 })
     : []
 
-  const images = (product.images ?? [])
-    .filter((m): m is Media => typeof m === 'object' && m !== null && !!m.url)
-    .map((m) => ({ url: m.url as string, alt: m.alt || product.name }))
+  const images = productImages(product)
 
   const displayName = product.brand ? `${product.brand} ${product.name}` : product.name
   const productUrl = `${SITE_URL}/products/${product.slug}`
