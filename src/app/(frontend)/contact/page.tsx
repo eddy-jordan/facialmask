@@ -39,7 +39,7 @@ export default async function ContactPage() {
   const mapQuery = encodeURIComponent('Weija Westhills Mall, Accra, Ghana')
 
   return (
-    <div className="container-page pt-10 md:pt-14">
+    <div className="on-photo container-page pt-10 md:pt-14">
       <p className="eyebrow">Visit us</p>
       <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-plum-950 sm:text-5xl">
         Come say hello

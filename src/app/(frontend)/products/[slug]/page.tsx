@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: Props) {
   }
 
   return (
-    <div className="container-page pt-8 md:pt-12">
+    <div className="on-photo container-page pt-8 md:pt-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
@@ -112,7 +112,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </Reveal>
 
-        <Reveal variant="right" delay={120} className="flex flex-col">
+        <Reveal variant="right" delay={120} className="glass flex flex-col self-start rounded-[2rem] p-6 sm:p-8">
           {product.brand && (
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-plum-500">{product.brand}</p>
           )}

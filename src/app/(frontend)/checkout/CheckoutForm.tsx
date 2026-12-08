@@ -44,7 +44,7 @@ export function CheckoutForm({
 
   if (done) {
     return (
-      <div className="container-page max-w-xl pt-16 text-center">
+      <div className="on-photo container-page max-w-xl pt-16 text-center">
         <div className="glass rounded-[2rem] px-6 py-10 sm:px-10">
         <span className="glass mx-auto flex h-16 w-16 items-center justify-center rounded-full text-[#1a9a4c]">
           <CheckIcon size={32} />
@@ -68,7 +68,7 @@ export function CheckoutForm({
 
   if (ready && items.length === 0) {
     return (
-      <div className="container-page max-w-xl pt-16 text-center">
+      <div className="on-photo container-page max-w-xl pt-16 text-center">
         <h1 className="font-display text-4xl font-semibold text-plum-950">Checkout</h1>
         <p className="mt-4 text-muted">Your cart is empty.</p>
         <Link href="/shop" className="btn btn-primary mt-6">
@@ -126,7 +126,7 @@ export function CheckoutForm({
     ) : null
 
   return (
-    <div className="container-page pt-10 md:pt-14">
+    <div className="on-photo container-page pt-10 md:pt-14">
       <h1 className="font-display text-4xl font-semibold tracking-tight text-plum-950 sm:text-5xl">Checkout</h1>
       <p className="mt-2 text-muted">No account needed. We will finish your order with you on WhatsApp.</p>
 

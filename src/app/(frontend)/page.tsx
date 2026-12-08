@@ -62,14 +62,15 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
+        {/* Soft glows over the background photo, kept faint so the photo shows. */}
         <div data-parallax="0.25" aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40">
-          <div className="drift h-[36rem] w-[36rem] rounded-full bg-plum-200/60 blur-3xl" />
+          <div className="drift h-[36rem] w-[36rem] rounded-full bg-plum-300/20 blur-3xl" />
         </div>
         <div data-parallax="-0.12" aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-32">
-          <div className="drift h-[28rem] w-[28rem] rounded-full bg-blush-100 blur-3xl" style={{ '--d': '-6s' } as React.CSSProperties} />
+          <div className="drift h-[28rem] w-[28rem] rounded-full bg-blush-300/15 blur-3xl" style={{ '--d': '-6s' } as React.CSSProperties} />
         </div>
         <div className="container-page relative grid items-center gap-12 py-14 md:grid-cols-[1.1fr_1fr] md:py-24">
-          <div>
+          <div className="on-photo">
             <p className="eyebrow rise">Skincare & supplements · Accra</p>
             <h1 style={{ '--d': '100ms' } as React.CSSProperties} className="rise mt-4 font-display text-[2.7rem] font-semibold leading-[1.04] tracking-tight text-plum-950 sm:text-6xl lg:text-7xl">
               Glow with <em className="text-shimmer pr-1 font-normal">authentic</em> skincare.
@@ -136,7 +137,7 @@ export default async function HomePage() {
 
       {/* Moving ribbon */}
       <section aria-label="Why shop with us" className="overflow-hidden py-6">
-        <div className="marquee -mx-4 -rotate-[1.5deg] bg-gradient-to-r from-plum-800 via-plum-600 to-plum-800 py-3.5 shadow-[0_18px_40px_-20px_rgba(66,23,95,0.7)]">
+        <div className="marquee -mx-4 -rotate-[1.5deg] border-y border-white/20 bg-gradient-to-r from-plum-950/80 via-plum-700/70 to-plum-950/80 py-3.5 shadow-[0_18px_40px_-20px_rgba(29,10,43,0.8)]">
           <div className="marquee-track">
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
@@ -172,7 +173,7 @@ export default async function HomePage() {
       {/* Categories */}
       {categories.length > 0 && (
         <section className="container-page mt-20">
-          <Reveal>
+          <Reveal className="on-photo">
             <p className="eyebrow">Shop by category</p>
             <h2 className="mt-2 font-display text-3xl font-semibold text-plum-950 sm:text-4xl">
               What are you looking for?
@@ -189,7 +190,7 @@ export default async function HomePage() {
                   className={`group relative flex h-full min-h-56 overflow-hidden rounded-[2rem] p-7 text-white shadow-[0_24px_48px_-24px_rgba(66,23,95,0.6)] transition hover:-translate-y-1 sm:min-h-72 ${
                     i % 2 === 0
                       ? 'bg-gradient-to-br from-plum-600 via-plum-800 to-plum-950'
-                      : 'bg-gradient-to-br from-plum-400 via-plum-600 to-plum-800'
+                      : 'bg-gradient-to-br from-plum-500 via-plum-700 to-plum-900'
                   }`}
                 >
                   <div aria-hidden="true" className="absolute -left-10 -top-16 h-56 w-56 rounded-full bg-white/15 blur-2xl" />
@@ -205,8 +206,8 @@ export default async function HomePage() {
                   </div>
                   <div className="relative z-10 flex max-w-[55%] flex-col">
                     <h3 className="font-display text-3xl font-semibold">{c.name}</h3>
-                    {c.tagline && <p className="mt-2 text-sm text-plum-100/90">{c.tagline}</p>}
-                    <span className="glass-dark mt-auto inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
+                    {c.tagline && <p className="mt-2 text-sm text-white/95">{c.tagline}</p>}
+                    <span className="glass-dark mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-plum-950/30 px-4 py-2 text-sm font-semibold">
                       Shop {c.name.toLowerCase()}
                       <ArrowRightIcon size={16} className="transition group-hover:translate-x-1" />
                     </span>
@@ -222,7 +223,7 @@ export default async function HomePage() {
       {/* Featured */}
       {products.length > 0 && (
         <section className="container-page mt-20">
-          <Reveal className="flex items-end justify-between gap-4">
+          <Reveal className="on-photo flex items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Customer favourites</p>
               <h2 className="mt-2 font-display text-3xl font-semibold text-plum-950 sm:text-4xl">
@@ -231,7 +232,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/shop"
-              className="hidden items-center gap-1.5 text-sm font-semibold text-plum-700 hover:text-plum-900 sm:inline-flex"
+              className="hidden items-center gap-1.5 text-sm font-semibold text-plum-700 hover:text-white sm:inline-flex"
             >
               View all <ArrowRightIcon size={16} />
             </Link>
@@ -268,7 +269,7 @@ export default async function HomePage() {
 
       {/* How ordering works */}
       <section className="container-page mt-20">
-        <Reveal className="text-center">
+        <Reveal className="on-photo text-center">
           <p className="eyebrow">Easy ordering</p>
           <h2 className="mt-2 font-display text-3xl font-semibold text-plum-950 sm:text-4xl">
             How it works

@@ -45,7 +45,7 @@ export async function ShopView({
   const concernLabel = CONCERNS.find((c) => c.value === concern)?.label
 
   return (
-    <div className="container-page pb-8 pt-10 md:pt-14">
+    <div className="on-photo container-page pb-8 pt-10 md:pt-14">
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href="/" className="hover:text-plum-700">
           Home

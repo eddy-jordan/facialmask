@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
 
+import { BackgroundSlideshow } from '@/components/BackgroundSlideshow'
 import { CartDrawer } from '@/components/cart/CartDrawer'
 import { CartProvider } from '@/components/cart/CartProvider'
 import { Footer } from '@/components/Footer'
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#5a1f80',
+  themeColor: '#3a1757',
 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
@@ -63,6 +64,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         <script dangerouslySetInnerHTML={{ __html: EFFECTS_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <BackgroundSlideshow />
         <ScrollMotion />
         <CartProvider>
           <a

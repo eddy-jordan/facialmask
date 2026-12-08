@@ -12,7 +12,7 @@ export function CartView() {
   const { items, subtotal, count, ready, setQuantity, removeItem } = useCart()
 
   return (
-    <div className="container-page pt-10 md:pt-14">
+    <div className="on-photo container-page pt-10 md:pt-14">
       <h1 className="font-display text-4xl font-semibold tracking-tight text-plum-950 sm:text-5xl">Your cart</h1>
 
       {!ready ? (
