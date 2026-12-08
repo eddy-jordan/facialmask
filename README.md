@@ -59,7 +59,9 @@ npm run generate:importmap
 Everything is edited at `/admin`:
 
 - **Products**: name, brand, price, old price (shows a sale badge), size, photos
-  (first photo is the main one), descriptions, skin types, concerns, stock
+  (first photo is the main one), **image links** for photos already in
+  Cloudinary (open the photo in Cloudinary, "Copy URL", paste; shown after
+  uploaded photos), descriptions, skin types, concerns, stock
   status (*In stock / Few left / Out of stock*), *Featured* (homepage) and
   *Show on website*.
 - **Categories**: Skincare and Supplements to start; add more and they appear in
