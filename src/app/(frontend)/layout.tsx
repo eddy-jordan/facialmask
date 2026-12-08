@@ -8,7 +8,6 @@ import { Footer } from '@/components/Footer'
 import { Header, type NavLink } from '@/components/Header'
 import { ScrollMotion } from '@/components/ScrollMotion'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
-import { EFFECTS_SCRIPT } from '@/lib/effectsScript'
 import { whatsappLink } from '@/lib/format'
 import { getCategories, getSettings } from '@/lib/queries'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
@@ -57,12 +56,13 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   const waHref = whatsappLink(settings.whatsappNumber, "Hello The Facialmask Store! I'd like to ask about a product.")
 
   return (
-    // suppressHydrationWarning: the inline effects script marks <html> with
-    // data-js before React hydrates.
+    // No custom <head> children: React matches non-metadata tags in <head>
+    // one by one during hydration, and Netlify inserts a newline there that
+    // breaks that match (React #418, whole page re-rendered). Metadata comes
+    // from the `metadata` / `viewport` exports instead. suppressHydrationWarning:
+    // ScrollMotion adds data-hydrated, and browser extensions often add
+    // attributes to <html>.
     <html lang="en-GH" className={`${fraunces.variable} ${jakarta.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: EFFECTS_SCRIPT }} />
-      </head>
       <body className="flex min-h-dvh flex-col">
         <BackgroundSlideshow />
         <ScrollMotion />
