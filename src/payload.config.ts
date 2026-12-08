@@ -18,10 +18,15 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 // Local development runs on a SQLite file; production points DATABASE_URL at
-// Postgres (Neon / Supabase). The adapter is picked from the URL scheme.
+// Postgres (Neon). The adapter is picked from the URL scheme.
+//
+// Postgres is only ever the live database, so its schema is changed through
+// migrations (src/migrations) and never by dev-mode "push": pushing would
+// bypass the migration history and make the next `payload migrate` stop and
+// ask questions, which fails a Vercel build.
 const databaseUrl = process.env.DATABASE_URL || 'file:./tfms.db'
 const db = databaseUrl.startsWith('postgres')
-  ? postgresAdapter({ pool: { connectionString: databaseUrl } })
+  ? postgresAdapter({ pool: { connectionString: databaseUrl }, push: false })
   : sqliteAdapter({ client: { url: databaseUrl } })
 
 export default buildConfig({

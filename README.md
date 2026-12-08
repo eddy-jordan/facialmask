@@ -73,15 +73,24 @@ replace them with the real catalogue before launch.
 
 ## Deploying to Vercel
 
-1. **Database**: create a Postgres database on [Neon](https://neon.tech) (free
-   tier is fine) and copy its connection string.
-2. **Migrations** (one-time, then after any collection change): with
-   `DATABASE_URL` set to the Postgres URL locally, run
-   `npx payload migrate:create initial`, and commit the generated
-   `src/migrations` folder.
+1. **Database** (done): Neon project `facialmask`, region AWS Europe
+   (Frankfurt). Connection strings live in the gitignored `.env.neon.local`
+   (`NEON_POOLED_URL` for the site, `NEON_DIRECT_URL` for migrations), with
+   `sslmode=verify-full`.
+2. **Migrations**: the initial migration is in `src/migrations` and has been
+   applied to Neon. After changing any collection or global, create and apply
+   a new one against the direct connection:
+   ```sh
+   export DATABASE_URL="$(sed -n 's/^NEON_DIRECT_URL=//p' .env.neon.local)"
+   npx payload migrate:create <name>
+   npx payload migrate
+   ```
+   then commit the new files. Postgres never uses dev-mode schema push
+   (`push: false` in `payload.config.ts`), so migrations are the only way the
+   live schema changes.
 3. **Vercel project**: import the repo, then set environment variables:
    - `PAYLOAD_SECRET`: a long random string (not the local one)
-   - `DATABASE_URL`: the Neon connection string
+   - `DATABASE_URL`: the Neon **pooled** connection string (`NEON_POOLED_URL`)
    - `NEXT_PUBLIC_SITE_URL`: the live URL, e.g. `https://thefacialmaskstore.com`
    - `BLOB_READ_WRITE_TOKEN`: create a Blob store under Vercel → Storage and
      connect it to the project (this sets the token automatically)
