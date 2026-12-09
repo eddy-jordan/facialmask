@@ -16,3 +16,15 @@ export const BACKGROUND_IMAGES = [
   'thefacialmask-store/site/background-2',
   'thefacialmask-store/site/background-3',
 ] as const
+
+/**
+ * Photos in the three floating cards beside the home page headline, in card
+ * order (large left card, top right, bottom). They live in Cloudinary. The
+ * owner can replace any of them in the admin under Store settings > Home page
+ * pictures; a card left empty there shows the one below.
+ */
+export const HERO_IMAGES = [
+  'https://res.cloudinary.com/devj5p0w/image/upload/thefacialmask-store/site/hero-1',
+  'https://res.cloudinary.com/devj5p0w/image/upload/thefacialmask-store/site/hero-2',
+  'https://res.cloudinary.com/devj5p0w/image/upload/thefacialmask-store/site/hero-3',
+] as const

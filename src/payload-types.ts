@@ -590,6 +590,19 @@ export interface StoreSetting {
    */
   announcement?: string | null;
   /**
+   * The three floating cards beside the main headline on the home page. Open a photo in Cloudinary, click "Copy URL" and paste it here. Picture 1 is the large card on the left, 2 the top right, 3 the bottom. Any card left empty keeps its default photo. Tall or square photos work best.
+   */
+  heroImages?:
+    | {
+        url: string;
+        /**
+         * Optional. What the photo shows.
+         */
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Orders are sent to this number. Local format is fine, e.g. 0592958316.
    */
   whatsappNumber: string;
@@ -615,6 +628,13 @@ export interface StoreSetting {
  */
 export interface StoreSettingsSelect<T extends boolean = true> {
   announcement?: T;
+  heroImages?:
+    | T
+    | {
+        url?: T;
+        alt?: T;
+        id?: T;
+      };
   whatsappNumber?: T;
   tiktokHandle?: T;
   instagramHandle?: T;

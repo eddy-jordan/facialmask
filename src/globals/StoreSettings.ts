@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
+import { cloudinaryLinkField } from '../fields/cloudinaryLink'
 import { revalidateSite } from '../hooks/revalidateSite'
 
 export const StoreSettings: GlobalConfig = {
@@ -18,6 +19,27 @@ export const StoreSettings: GlobalConfig = {
       type: 'text',
       defaultValue: '100% authentic products · Nationwide delivery · Pickup at Weija Westhills Mall',
       admin: { description: 'Thin banner at the top of every page. Leave empty to hide it.' },
+    },
+    {
+      name: 'heroImages',
+      label: 'Home page pictures',
+      type: 'array',
+      labels: { singular: 'Picture', plural: 'Pictures' },
+      maxRows: 3,
+      admin: {
+        description:
+          'The three floating cards beside the main headline on the home page. Open a photo in Cloudinary, click "Copy URL" and paste it here. Picture 1 is the large card on the left, 2 the top right, 3 the bottom. Any card left empty keeps its default photo. Tall or square photos work best.',
+        initCollapsed: false,
+      },
+      fields: [
+        cloudinaryLinkField(),
+        {
+          name: 'alt',
+          label: 'Description',
+          type: 'text',
+          admin: { description: 'Optional. What the photo shows.' },
+        },
+      ],
     },
     {
       type: 'row',

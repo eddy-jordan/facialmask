@@ -16,6 +16,7 @@ import { Reveal, revealDelay } from '@/components/Reveal'
 import { CONCERNS } from '@/collections/Products'
 import { tiktokLink } from '@/lib/format'
 import { getCategories, getProducts, getSettings } from '@/lib/queries'
+import { HERO_IMAGES } from '@/lib/site'
 import type { Media } from '@/payload-types'
 
 const TRUST = [
@@ -34,6 +35,9 @@ const MARQUEE = [
   'Order on WhatsApp',
   'Pay with Mobile Money',
 ]
+
+// The hero cards are never wider than about 200px.
+const HERO_CARD_SIZES = '(min-width: 768px) 220px, 40vw'
 
 const STEPS = [
   { n: '1', title: 'Fill your cart', text: 'Browse skincare and supplements and add what you need.' },
@@ -58,6 +62,10 @@ export default async function HomePage() {
     getProducts({ sort: 'featured', limit: 8 }),
   ])
 
+  // Photos for the three floating hero cards: the owner's own (Store settings
+  // > Home page pictures) where set, otherwise the defaults in lib/site.ts.
+  const heroPics = HERO_IMAGES.map((fallback, i) => settings.heroImages?.[i]?.url || fallback)
+
   return (
     <>
       {/* Hero */}
@@ -72,8 +80,8 @@ export default async function HomePage() {
         <div className="container-page relative grid items-center gap-12 py-14 md:grid-cols-[1.1fr_1fr] md:py-24">
           <div className="on-photo">
             <p className="eyebrow rise">Skincare & supplements · Accra</p>
-            <h1 style={{ '--d': '100ms' } as React.CSSProperties} className="rise mt-4 font-display text-[2.7rem] font-semibold leading-[1.04] tracking-tight text-plum-950 sm:text-6xl lg:text-7xl">
-              Glow with <em className="text-shimmer pr-1 font-normal">authentic</em> skincare.
+            <h1 style={{ '--d': '100ms' } as React.CSSProperties} className="rise mt-4 font-hero text-[2.7rem] font-semibold leading-[1.04] tracking-tight text-plum-950 sm:text-6xl lg:text-7xl">
+              Glow with <em className="text-shimmer font-script px-1.5 text-[1.4em] font-normal not-italic drop-shadow-[0_2px_10px_rgba(29,10,43,0.55)]">authentic</em> skincare.
             </h1>
             <p style={{ '--d': '220ms' } as React.CSSProperties} className="rise mt-6 max-w-lg text-lg leading-relaxed text-muted">
               Genuine products for every skin type, plus supplements for skin, hair and wellness.
@@ -104,17 +112,17 @@ export default async function HomePage() {
             <SparkleIcon size={14} className="float absolute left-[46%] top-[10%] text-plum-300" style={{ '--d': '-2s' } as React.CSSProperties} />
             <div className="float glass absolute left-[2%] top-[16%] h-[48%] w-[42%] -rotate-6 rounded-[1.75rem] p-1.5">
               <div className="relative h-full overflow-hidden rounded-[1.35rem]">
-                <ProductVisual alt="" kind="skincare" />
+                <ProductVisual src={heroPics[0]} alt="" kind="skincare" sizes={HERO_CARD_SIZES} priority />
               </div>
             </div>
             <div className="float glass absolute right-[3%] top-[6%] h-[42%] w-[38%] rotate-6 rounded-[1.75rem] p-1.5" style={{ '--d': '-2s' } as React.CSSProperties}>
               <div className="relative h-full overflow-hidden rounded-[1.35rem]">
-                <ProductVisual alt="" kind="supplement" />
+                <ProductVisual src={heroPics[1]} alt="" kind="supplement" sizes={HERO_CARD_SIZES} priority />
               </div>
             </div>
             <div className="float glass absolute bottom-[4%] left-[29%] h-[46%] w-[42%] rotate-3 rounded-[1.75rem] p-1.5" style={{ '--d': '-4s' } as React.CSSProperties}>
               <div className="relative h-full overflow-hidden rounded-[1.35rem]">
-                <ProductVisual alt="" kind="skincare" />
+                <ProductVisual src={heroPics[2]} alt="" kind="skincare" sizes={HERO_CARD_SIZES} priority />
               </div>
             </div>
             <div className="float glass absolute bottom-[16%] right-[0%] flex items-center gap-2.5 rounded-2xl px-4 py-3" style={{ '--d': '-1s' } as React.CSSProperties}>

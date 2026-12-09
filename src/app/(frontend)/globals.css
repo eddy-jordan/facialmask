@@ -31,6 +31,8 @@
   --color-canvas: #fdfbfe;
 
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-hero: var(--font-bodoni), ui-serif, Georgia, serif;
+  --font-script: var(--font-parisienne), cursive;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.25rem;

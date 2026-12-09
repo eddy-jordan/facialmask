@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { formatSlug } from '../hooks/formatSlug'
-import { isCloudinaryUrl } from '../lib/cloudinary'
+import { cloudinaryLinkField } from '../fields/cloudinaryLink'
 import { revalidateSite } from '../hooks/revalidateSite'
 
 export const SKIN_TYPES = [
@@ -96,27 +96,7 @@ export const Products: CollectionConfig = {
         initCollapsed: false,
       },
       fields: [
-        {
-          name: 'url',
-          label: 'Cloudinary link',
-          type: 'text',
-          required: true,
-          admin: {
-            placeholder: 'https://res.cloudinary.com/…/image/upload/…',
-            components: { Field: '/components/admin/CloudinaryLinkField#CloudinaryLinkField' },
-          },
-          hooks: {
-            beforeValidate: [({ value }) => (typeof value === 'string' ? value.trim() : value)],
-          },
-          validate: (value: string | null | undefined) => {
-            const url = typeof value === 'string' ? value.trim() : ''
-            if (!url) return 'Paste the photo link from Cloudinary.'
-            if (!isCloudinaryUrl(url)) {
-              return 'This must be a Cloudinary image link: it starts with https://res.cloudinary.com/ and contains /image/upload/. In Cloudinary, open the photo and click "Copy URL".'
-            }
-            return true
-          },
-        },
+        cloudinaryLinkField(),
         {
           name: 'alt',
           label: 'Description',

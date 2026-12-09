@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
+import { Bodoni_Moda, Fraunces, Parisienne, Plus_Jakarta_Sans } from 'next/font/google'
 
 import { BackgroundSlideshow } from '@/components/BackgroundSlideshow'
 import { CartDrawer } from '@/components/cart/CartDrawer'
@@ -23,6 +23,15 @@ import './globals.css'
 export const revalidate = 600
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' })
+// Home page hero headline: Bodoni Moda (sharp fashion-magazine serif) with
+// Parisienne script for the highlighted word (see .font-hero / .font-script).
+const bodoni = Bodoni_Moda({
+  subsets: ['latin'],
+  variable: '--font-bodoni',
+  style: ['normal', 'italic'],
+  display: 'swap',
+})
+const parisienne = Parisienne({ weight: '400', subsets: ['latin'], variable: '--font-parisienne', display: 'swap' })
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' })
 
 export const metadata: Metadata = {
@@ -62,7 +71,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
     // from the `metadata` / `viewport` exports instead. suppressHydrationWarning:
     // ScrollMotion adds data-hydrated, and browser extensions often add
     // attributes to <html>.
-    <html lang="en-GH" className={`${fraunces.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en-GH" className={`${fraunces.variable} ${bodoni.variable} ${parisienne.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <BackgroundSlideshow />
         <ScrollMotion />
