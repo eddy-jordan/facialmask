@@ -9,12 +9,13 @@ export const SITE_DESCRIPTION =
 /**
  * Cloudinary public ids of the site-wide background photos, shown in this
  * order. The crossfade timing lives in globals.css (`--bg-interval`) and is
- * written for exactly three photos.
+ * written for exactly four photos.
  */
 export const BACKGROUND_IMAGES = [
-  'thefacialmask-store/site/background-1',
-  'thefacialmask-store/site/background-2',
-  'thefacialmask-store/site/background-3',
+  'thefacialmask-store/site/pink-1',
+  'thefacialmask-store/site/pink-2',
+  'thefacialmask-store/site/pink-3',
+  'thefacialmask-store/site/pink-4',
 ] as const
 
 /**

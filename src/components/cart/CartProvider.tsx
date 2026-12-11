@@ -10,7 +10,6 @@ export type CartItem = {
   size?: string | null
   price: number
   image?: string | null
-  kind: 'skincare' | 'supplement'
   quantity: number
 }
 

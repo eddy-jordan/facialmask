@@ -8,11 +8,15 @@ import { isCloudinaryUrl } from '../lib/cloudinary'
  * product "Image links" and the home page pictures. A function, so each use
  * gets its own object (Payload edits field configs while loading them).
  */
-export const cloudinaryLinkField = (): TextField => ({
-  name: 'url',
-  label: 'Cloudinary link',
+export const cloudinaryLinkField = ({
+  name = 'url',
+  label = 'Cloudinary link',
+  required = true,
+}: { name?: string; label?: string; required?: boolean } = {}): TextField => ({
+  name,
+  label,
   type: 'text',
-  required: true,
+  required,
   admin: {
     placeholder: 'https://res.cloudinary.com/…/image/upload/…',
     components: { Field: '/components/admin/CloudinaryLinkField#CloudinaryLinkField' },
@@ -22,7 +26,7 @@ export const cloudinaryLinkField = (): TextField => ({
   },
   validate: (value: string | null | undefined) => {
     const url = typeof value === 'string' ? value.trim() : ''
-    if (!url) return 'Paste the photo link from Cloudinary.'
+    if (!url) return required ? 'Paste the photo link from Cloudinary.' : true
     if (!isCloudinaryUrl(url)) {
       return 'This must be a Cloudinary image link: it starts with https://res.cloudinary.com/ and contains /image/upload/. In Cloudinary, open the photo and click "Copy URL".'
     }

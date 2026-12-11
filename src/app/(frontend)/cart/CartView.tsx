@@ -34,7 +34,7 @@ export function CartView() {
                   href={`/products/${item.slug}`}
                   className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl sm:h-28 sm:w-28"
                 >
-                  <ProductVisual src={item.image} alt={item.name} kind={item.kind} sizes="112px" />
+                  <ProductVisual src={item.image} alt={item.name} sizes="112px" />
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   {item.brand && (

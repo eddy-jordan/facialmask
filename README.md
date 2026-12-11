@@ -40,7 +40,7 @@ installs with warnings and currently works, but upgrade before going live).
 ```sh
 npm install
 cp .env.example .env      # then set PAYLOAD_SECRET (see the comment in the file)
-npm run seed              # categories, store settings and 15 placeholder products
+npm run seed              # the two categories and the store settings (no products)
 npm run dev               # http://localhost:3000, admin at /admin
 ```
 
@@ -56,22 +56,33 @@ npm run generate:importmap
 
 ## Managing the store (for the owner)
 
-Everything is edited at `/admin`:
+Everything is edited at `/admin`. The dashboard opens with big buttons for the
+common jobs.
 
-- **Products**: name, brand, price, old price (shows a sale badge), size, photos
-  (first photo is the main one), **image links** for photos already in
-  Cloudinary (open the photo in Cloudinary, "Copy URL", paste; shown after
-  uploaded photos), descriptions, skin types, concerns, stock
-  status (*In stock / Few left / Out of stock*), *Featured* (homepage) and
-  *Show on website*.
+**Adding a product** (**+ Add a product** on the dashboard):
+
+1. Type the **name**, pick the **category** and enter the **price**.
+2. Add **at least one photo**: upload it from your phone or computer, or paste a
+   Cloudinary link (open the photo in Cloudinary, "Copy URL", paste). The
+   first photo is the main one. The form will not save without a photo, so the
+   shop never shows an empty picture.
+3. Press **Save**. That is all; brand, descriptions, skin types and concerns are
+   optional and live under **More details**.
+
+To add a similar product quickly, open an existing one and press **Duplicate**.
+Use the sidebar to mark a product *Featured* (homepage), *Out of stock*, or hide
+it with *Show on website*. Add an **old price** higher than the price to show a
+sale badge.
+
 - **Categories**: Skincare and Supplements to start; add more and they appear in
-  the menu automatically.
+  the menu automatically. A category can have a photo (upload or Cloudinary
+  link) for its card on the home page; without one the card shows text only.
 - **Orders**: every checkout, with status, customer details and items.
 - **Store settings**: announcement bar, WhatsApp number orders go to, TikTok /
-  Instagram handles, location, opening hours, delivery / pickup / payment text.
+  Instagram handles, location, opening hours, delivery / pickup / payment text,
+  and the three **Home page pictures** beside the main headline.
 
-The 15 seeded products are **placeholders** (their details say so). Delete or
-replace them with the real catalogue before launch.
+The site never shows drawn or generated pictures: only real photos.
 
 ## Deploying to Netlify
 
@@ -165,7 +176,7 @@ src/
   globals/              Store settings
   components/           Header, Footer, ProductCard, cart drawer, etc.
   lib/                  queries, price/phone formatting, product helpers
-  seed/                 placeholder data (npm run seed)
+  seed/                 starter categories and settings (npm run seed)
   storage/cloudinary/   Cloudinary storage adapter for product photos
   payload.config.ts     CMS config: DB adapter is picked from DATABASE_URL
 ```

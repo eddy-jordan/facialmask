@@ -10,7 +10,7 @@ import { ProductGallery } from '@/components/ProductGallery'
 import { ProductGrid } from '@/components/ProductCard'
 import { Reveal } from '@/components/Reveal'
 import { whatsappLink } from '@/lib/format'
-import { mainImageUrl, productCategory, productImages, productKind, toCartItem } from '@/lib/product'
+import { mainImageUrl, productCategory, productImages, toCartItem } from '@/lib/product'
 import { getProductBySlug, getProducts, getSettings } from '@/lib/queries'
 import { SITE_URL } from '@/lib/site'
 
@@ -41,7 +41,6 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound()
 
   const category = productCategory(product)
-  const kind = productKind(product)
   const related = category
     ? await getProducts({ category: category.slug ?? undefined, excludeId: product.id, limit: 4 })
     : []
@@ -108,7 +107,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-16">
         <Reveal variant="left">
           <div className="md:sticky md:top-28">
-            <ProductGallery images={images} name={displayName} kind={kind} />
+            <ProductGallery images={images} name={displayName} />
           </div>
         </Reveal>
 

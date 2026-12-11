@@ -174,7 +174,7 @@ export function CheckoutForm({
                 <label
                   key={value}
                   className={`flex cursor-pointer items-center gap-4 rounded-2xl border-2 p-4 transition ${
-                    fulfilment === value ? 'border-plum-400 bg-white/90 shadow-[0_10px_24px_-14px_rgba(90,31,128,0.6)]' : 'border-white/90 bg-white/50 hover:bg-white/80'
+                    fulfilment === value ? 'border-plum-400 bg-white/90 shadow-[0_10px_24px_-14px_rgba(163,32,95,0.6)]' : 'border-white/90 bg-white/50 hover:bg-white/80'
                   }`}
                 >
                   <input
@@ -281,7 +281,7 @@ export function CheckoutForm({
               {items.map((item) => (
                 <li key={item.id} className="flex items-center gap-3">
                   <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl">
-                    <ProductVisual src={item.image} alt={item.name} kind={item.kind} sizes="56px" />
+                    <ProductVisual src={item.image} alt={item.name} sizes="56px" />
                     <span className="absolute -right-0 -top-0 flex h-5 min-w-5 items-center justify-center rounded-bl-lg bg-gradient-to-br from-plum-500 to-plum-700 px-1 text-[0.68rem] font-bold text-white">
                       {item.quantity}
                     </span>

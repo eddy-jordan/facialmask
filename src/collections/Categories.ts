@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { cloudinaryLinkField } from '../fields/cloudinaryLink'
 import { formatSlug } from '../hooks/formatSlug'
 import { revalidateSite } from '../hooks/revalidateSite'
 
@@ -37,7 +38,14 @@ export const Categories: CollectionConfig = {
       type: 'text',
       admin: { description: 'Short line shown on the homepage, e.g. "Cleansers, serums & SPF".' },
     },
-    { name: 'image', type: 'upload', relationTo: 'media' },
+    {
+      name: 'image',
+      label: 'Photo (upload)',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Optional photo shown on the category card on the home page.' },
+    },
+    cloudinaryLinkField({ name: 'imageLink', label: 'Or paste a Cloudinary link', required: false }),
     {
       name: 'order',
       type: 'number',

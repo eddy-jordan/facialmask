@@ -15,9 +15,9 @@ import { ProductVisual } from '@/components/ProductVisual'
 import { Reveal, revealDelay } from '@/components/Reveal'
 import { CONCERNS } from '@/collections/Products'
 import { tiktokLink } from '@/lib/format'
+import { categoryImage } from '@/lib/product'
 import { getCategories, getProducts, getSettings } from '@/lib/queries'
 import { HERO_IMAGES } from '@/lib/site'
-import type { Media } from '@/payload-types'
 
 const TRUST = [
   { icon: ShieldCheckIcon, title: '100% authentic', text: 'Sourced from trusted suppliers, never fakes.' },
@@ -78,16 +78,16 @@ export default async function HomePage() {
           <div className="drift h-[28rem] w-[28rem] rounded-full bg-blush-300/15 blur-3xl" style={{ '--d': '-6s' } as React.CSSProperties} />
         </div>
         <div className="container-page relative grid items-center gap-12 py-14 md:grid-cols-[1.1fr_1fr] md:py-24">
-          <div className="on-photo">
+          <div className="on-photo text-center md:text-left">
             <p className="eyebrow rise">Skincare & supplements · Accra</p>
             <h1 style={{ '--d': '100ms' } as React.CSSProperties} className="rise mt-4 font-hero text-[2.7rem] font-semibold leading-[1.04] tracking-tight text-plum-950 sm:text-6xl lg:text-7xl">
-              Glow with <em className="text-shimmer font-script px-1.5 text-[1.4em] font-normal not-italic drop-shadow-[0_2px_10px_rgba(29,10,43,0.55)]">authentic</em> skincare.
+              Glow with <em className="text-shimmer font-script px-1.5 text-[1.4em] font-normal not-italic drop-shadow-[0_2px_8px_rgba(255,255,255,0.7)]">authentic</em> skincare.
             </h1>
-            <p style={{ '--d': '220ms' } as React.CSSProperties} className="rise mt-6 max-w-lg text-lg leading-relaxed text-muted">
+            <p style={{ '--d': '220ms' } as React.CSSProperties} className="rise mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted md:mx-0">
               Genuine products for every skin type, plus supplements for skin, hair and wellness.
               Delivered anywhere in Ghana, or pick up at Weija Westhills Mall.
             </p>
-            <div style={{ '--d': '340ms' } as React.CSSProperties} className="rise mt-8 flex flex-wrap gap-3">
+            <div style={{ '--d': '340ms' } as React.CSSProperties} className="rise mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
               <Link href="/shop" className="btn btn-primary !px-7 !py-4">
                 Shop now <ArrowRightIcon size={18} />
               </Link>
@@ -95,7 +95,7 @@ export default async function HomePage() {
                 Visit the store
               </Link>
             </div>
-            <div style={{ '--d': '460ms' } as React.CSSProperties} className="rise mt-8 flex items-center gap-3 text-sm text-muted">
+            <div style={{ '--d': '460ms' } as React.CSSProperties} className="rise mt-8 flex items-center justify-center gap-3 text-sm text-muted md:justify-start">
               <span className="glass flex h-9 w-9 items-center justify-center rounded-full text-gold-500">
                 <ShieldCheckIcon size={18} />
               </span>
@@ -112,17 +112,17 @@ export default async function HomePage() {
             <SparkleIcon size={14} className="float absolute left-[46%] top-[10%] text-plum-300" style={{ '--d': '-2s' } as React.CSSProperties} />
             <div className="float glass absolute left-[2%] top-[16%] h-[48%] w-[42%] -rotate-6 rounded-[1.75rem] p-1.5">
               <div className="relative h-full overflow-hidden rounded-[1.35rem]">
-                <ProductVisual src={heroPics[0]} alt="" kind="skincare" sizes={HERO_CARD_SIZES} priority />
+                <ProductVisual src={heroPics[0]} alt="" sizes={HERO_CARD_SIZES} priority />
               </div>
             </div>
             <div className="float glass absolute right-[3%] top-[6%] h-[42%] w-[38%] rotate-6 rounded-[1.75rem] p-1.5" style={{ '--d': '-2s' } as React.CSSProperties}>
               <div className="relative h-full overflow-hidden rounded-[1.35rem]">
-                <ProductVisual src={heroPics[1]} alt="" kind="supplement" sizes={HERO_CARD_SIZES} priority />
+                <ProductVisual src={heroPics[1]} alt="" sizes={HERO_CARD_SIZES} priority />
               </div>
             </div>
             <div className="float glass absolute bottom-[4%] left-[29%] h-[46%] w-[42%] rotate-3 rounded-[1.75rem] p-1.5" style={{ '--d': '-4s' } as React.CSSProperties}>
               <div className="relative h-full overflow-hidden rounded-[1.35rem]">
-                <ProductVisual src={heroPics[2]} alt="" kind="skincare" sizes={HERO_CARD_SIZES} priority />
+                <ProductVisual src={heroPics[2]} alt="" sizes={HERO_CARD_SIZES} priority />
               </div>
             </div>
             <div className="float glass absolute bottom-[16%] right-[0%] flex items-center gap-2.5 rounded-2xl px-4 py-3" style={{ '--d': '-1s' } as React.CSSProperties}>
@@ -145,7 +145,7 @@ export default async function HomePage() {
 
       {/* Moving ribbon */}
       <section aria-label="Why shop with us" className="overflow-hidden py-6">
-        <div className="marquee -mx-4 -rotate-[1.5deg] border-y border-white/20 bg-gradient-to-r from-plum-950/80 via-plum-700/70 to-plum-950/80 py-3.5 shadow-[0_18px_40px_-20px_rgba(29,10,43,0.8)]">
+        <div className="marquee -mx-4 -rotate-[1.5deg] border-y border-white/20 bg-gradient-to-r from-plum-950/80 via-plum-700/70 to-plum-950/80 py-3.5 shadow-[0_18px_40px_-20px_rgba(61,10,36,0.8)]">
           <div className="marquee-track">
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
@@ -166,7 +166,7 @@ export default async function HomePage() {
         <ul className="glass grid grid-cols-1 gap-6 rounded-[2rem] px-6 py-7 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
           {TRUST.map(({ icon: Icon, title, text }, i) => (
             <li key={title} data-reveal="" style={revealDelay(i * 110)} className="flex gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-plum-500 to-plum-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_16px_-8px_rgba(90,31,128,0.7)]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-plum-500 to-plum-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_16px_-8px_rgba(163,32,95,0.7)]">
                 <Icon size={21} />
               </span>
               <div>
@@ -189,30 +189,26 @@ export default async function HomePage() {
           </Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {categories.map((c, i) => {
-              const img = c.image && typeof c.image === 'object' ? (c.image as Media) : null
-              const isSupplement = /supplement|vitamin|wellness/.test(c.slug ?? '')
+              const img = categoryImage(c)
               return (
                 <Reveal key={c.id} variant={i % 2 === 0 ? 'left' : 'right'} delay={i * 120}>
                 <Link
                   href={`/shop/${c.slug}`}
-                  className={`group relative flex h-full min-h-56 overflow-hidden rounded-[2rem] p-7 text-white shadow-[0_24px_48px_-24px_rgba(66,23,95,0.6)] transition hover:-translate-y-1 sm:min-h-72 ${
+                  className={`group relative flex h-full min-h-56 overflow-hidden rounded-[2rem] p-7 text-white shadow-[0_24px_48px_-24px_rgba(125,26,76,0.6)] transition hover:-translate-y-1 sm:min-h-72 ${
                     i % 2 === 0
                       ? 'bg-gradient-to-br from-plum-600 via-plum-800 to-plum-950'
                       : 'bg-gradient-to-br from-plum-500 via-plum-700 to-plum-900'
                   }`}
                 >
                   <div aria-hidden="true" className="absolute -left-10 -top-16 h-56 w-56 rounded-full bg-white/15 blur-2xl" />
-                  <div className="glass-dark absolute -bottom-6 -right-4 h-[85%] w-[52%] rotate-6 rounded-[1.75rem] p-1.5 transition duration-500 group-hover:rotate-3 group-hover:scale-105">
-                    <div className="relative h-full overflow-hidden rounded-[1.35rem]">
-                    <ProductVisual
-                      src={img?.url}
-                      alt={img?.alt || ''}
-                      kind={isSupplement ? 'supplement' : 'skincare'}
-                      sizes="(min-width: 640px) 25vw, 50vw"
-                    />
+                  {img && (
+                    <div className="glass-dark absolute -bottom-6 -right-4 h-[85%] w-[52%] rotate-6 rounded-[1.75rem] p-1.5 transition duration-500 group-hover:rotate-3 group-hover:scale-105">
+                      <div className="relative h-full overflow-hidden rounded-[1.35rem]">
+                        <ProductVisual src={img.url} alt={img.alt} sizes="(min-width: 640px) 25vw, 50vw" />
+                      </div>
                     </div>
-                  </div>
-                  <div className="relative z-10 flex max-w-[55%] flex-col">
+                  )}
+                  <div className={`relative z-10 flex flex-col ${img ? 'max-w-[55%]' : 'max-w-md'}`}>
                     <h3 className="font-display text-3xl font-semibold">{c.name}</h3>
                     {c.tagline && <p className="mt-2 text-sm text-white/95">{c.tagline}</p>}
                     <span className="glass-dark mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-plum-950/30 px-4 py-2 text-sm font-semibold">
@@ -240,7 +236,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/shop"
-              className="hidden items-center gap-1.5 text-sm font-semibold text-plum-700 hover:text-white sm:inline-flex"
+              className="hidden items-center gap-1.5 text-sm font-semibold text-plum-700 hover:text-plum-950 sm:inline-flex"
             >
               View all <ArrowRightIcon size={16} />
             </Link>
@@ -286,7 +282,7 @@ export default async function HomePage() {
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s.n} data-reveal="" style={revealDelay(i * 140)} className="glass-soft relative overflow-hidden rounded-[1.75rem] p-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-plum-500 to-plum-700 font-display text-lg font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_16px_-8px_rgba(90,31,128,0.7)]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-plum-500 to-plum-700 font-display text-lg font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_16px_-8px_rgba(163,32,95,0.7)]">
                 {s.n}
               </span>
               <h3 className="mt-5 font-display text-xl font-semibold text-plum-900">{s.title}</h3>
@@ -299,7 +295,7 @@ export default async function HomePage() {
       {/* TikTok + visit */}
       <section className="container-page mt-20 grid gap-5 lg:grid-cols-2">
         {settings.tiktokHandle && (
-          <div data-reveal="left" className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-plum-800 via-plum-950 to-[#160721] p-8 text-white shadow-[0_24px_48px_-24px_rgba(66,23,95,0.6)] sm:p-10">
+          <div data-reveal="left" className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-plum-800 via-plum-950 to-[#2a0615] p-8 text-white shadow-[0_24px_48px_-24px_rgba(125,26,76,0.6)] sm:p-10">
             <div
               aria-hidden="true"
               className="drift absolute -right-16 -top-16 h-64 w-64 rounded-full bg-plum-600/50 blur-3xl"

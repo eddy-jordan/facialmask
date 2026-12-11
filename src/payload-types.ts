@@ -134,7 +134,7 @@ export interface UserAuthOperations {
 export interface Product {
   id: number;
   name: string;
-  brand?: string | null;
+  category: number | Category;
   price: number;
   /**
    * Optional. If higher than the price, the product shows as on sale.
@@ -145,15 +145,11 @@ export interface Product {
    */
   size?: string | null;
   /**
-   * The first image is the main photo.
-   */
-  images?: (number | Media)[] | null;
-  /**
-   * Photos already in your Cloudinary account: open the photo in Cloudinary, click "Copy URL" and paste it here. Shown after any uploaded images above (if there are none, the first link is the main photo).
+   * Paste a link from Cloudinary: open the photo there, click "Copy URL" and paste it below. Need more than one photo? Press "Add Photo link". The first photo is the main one. Every product needs at least one photo (a link here, or an upload underneath).
    */
   imageLinks?:
     | {
-        url: string;
+        url?: string | null;
         /**
          * Optional. What the photo shows; the product name is used if empty.
          */
@@ -162,9 +158,17 @@ export interface Product {
       }[]
     | null;
   /**
-   * One or two sentences shown near the price.
+   * Optional if you pasted a link above. Upload from your phone or computer; these show before any pasted links.
+   */
+  images?: (number | Media)[] | null;
+  /**
+   * Optional. One or two sentences shown near the price.
    */
   shortDescription?: string | null;
+  /**
+   * Shown above the product name, e.g. "Mooyam".
+   */
+  brand?: string | null;
   description?: string | null;
   howToUse?: string | null;
   ingredients?: string | null;
@@ -190,12 +194,38 @@ export interface Product {
    * Used in the web address. Leave empty to generate it from the name.
    */
   slug?: string | null;
-  category: number | Category;
   stockStatus: 'in_stock' | 'low_stock' | 'out_of_stock';
   /**
    * Show on the homepage.
    */
   featured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  name: string;
+  /**
+   * Used in the web address. Leave empty to generate it from the name.
+   */
+  slug?: string | null;
+  /**
+   * Short line shown on the homepage, e.g. "Cleansers, serums & SPF".
+   */
+  tagline?: string | null;
+  /**
+   * Optional photo shown on the category card on the home page.
+   */
+  image?: (number | null) | Media;
+  imageLink?: string | null;
+  /**
+   * Lower numbers show first.
+   */
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -222,29 +252,6 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
- */
-export interface Category {
-  id: number;
-  name: string;
-  /**
-   * Used in the web address. Leave empty to generate it from the name.
-   */
-  slug?: string | null;
-  /**
-   * Short line shown on the homepage, e.g. "Cleansers, serums & SPF".
-   */
-  tagline?: string | null;
-  image?: (number | null) | Media;
-  /**
-   * Lower numbers show first.
-   */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -423,11 +430,10 @@ export interface PayloadMigration {
  */
 export interface ProductsSelect<T extends boolean = true> {
   name?: T;
-  brand?: T;
+  category?: T;
   price?: T;
   compareAtPrice?: T;
   size?: T;
-  images?: T;
   imageLinks?:
     | T
     | {
@@ -435,7 +441,9 @@ export interface ProductsSelect<T extends boolean = true> {
         alt?: T;
         id?: T;
       };
+  images?: T;
   shortDescription?: T;
+  brand?: T;
   description?: T;
   howToUse?: T;
   ingredients?: T;
@@ -443,7 +451,6 @@ export interface ProductsSelect<T extends boolean = true> {
   concerns?: T;
   active?: T;
   slug?: T;
-  category?: T;
   stockStatus?: T;
   featured?: T;
   updatedAt?: T;
@@ -458,6 +465,7 @@ export interface CategoriesSelect<T extends boolean = true> {
   slug?: T;
   tagline?: T;
   image?: T;
+  imageLink?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -42,11 +42,19 @@ export const Products: CollectionConfig = {
     afterDelete: [() => revalidateSite()],
   },
   fields: [
+    // The essentials come first: name, category, price and a photo. Everything
+    // else is optional and tucked into "More details" below.
     {
       type: 'row',
       fields: [
         { name: 'name', type: 'text', required: true, admin: { width: '60%' } },
-        { name: 'brand', type: 'text', admin: { width: '40%' } },
+        {
+          name: 'category',
+          type: 'relationship',
+          relationTo: 'categories',
+          required: true,
+          admin: { width: '40%' },
+        },
       ],
     },
     {
@@ -79,24 +87,19 @@ export const Products: CollectionConfig = {
       ],
     },
     {
-      name: 'images',
-      type: 'upload',
-      relationTo: 'media',
-      hasMany: true,
-      admin: { description: 'The first image is the main photo.' },
-    },
-    {
       name: 'imageLinks',
-      label: 'Image links (from Cloudinary)',
+      label: 'Photo links (paste from Cloudinary)',
       type: 'array',
-      labels: { singular: 'Image link', plural: 'Image links' },
+      labels: { singular: 'Photo link', plural: 'Photo links' },
+      // One empty box is ready to paste into on every new product.
+      defaultValue: [{ url: '' }],
       admin: {
         description:
-          'Photos already in your Cloudinary account: open the photo in Cloudinary, click "Copy URL" and paste it here. Shown after any uploaded images above (if there are none, the first link is the main photo).',
+          'Paste a link from Cloudinary: open the photo there, click "Copy URL" and paste it below. Need more than one photo? Press "Add Photo link". The first photo is the main one. Every product needs at least one photo (a link here, or an upload underneath).',
         initCollapsed: false,
       },
       fields: [
-        cloudinaryLinkField(),
+        cloudinaryLinkField({ required: false }),
         {
           name: 'alt',
           label: 'Description',
@@ -106,35 +109,47 @@ export const Products: CollectionConfig = {
       ],
     },
     {
+      name: 'images',
+      label: 'Or upload photos instead',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      admin: {
+        description:
+          'Optional if you pasted a link above. Upload from your phone or computer; these show before any pasted links.',
+      },
+      // A product with no photo would show an empty tile, so ask for one.
+      validate: (value: unknown, { data }: { data?: unknown }) => {
+        const hasUpload = Array.isArray(value) && value.length > 0
+        const links = (data as { imageLinks?: { url?: string }[] } | undefined)?.imageLinks
+        const hasLink = Array.isArray(links) && links.some((l) => l?.url?.trim())
+        return hasUpload || hasLink || 'Add at least one photo: upload one here, or paste a Cloudinary link above.'
+      },
+    },
+    {
       name: 'shortDescription',
       type: 'textarea',
-      admin: { description: 'One or two sentences shown near the price.' },
+      admin: { description: 'Optional. One or two sentences shown near the price.' },
     },
     {
-      type: 'tabs',
-      tabs: [
+      type: 'collapsible',
+      label: 'More details (optional)',
+      admin: { initCollapsed: true },
+      fields: [
+        { name: 'brand', type: 'text', admin: { description: 'Shown above the product name, e.g. "Mooyam".' } },
+        { name: 'description', label: 'Full description', type: 'textarea', admin: { rows: 6 } },
+        { name: 'howToUse', label: 'How to use', type: 'textarea', admin: { rows: 4 } },
+        { name: 'ingredients', type: 'textarea', admin: { rows: 4 } },
         {
-          label: 'Details',
-          fields: [{ name: 'description', type: 'textarea', admin: { rows: 6 } }],
+          name: 'skinTypes',
+          type: 'select',
+          hasMany: true,
+          options: SKIN_TYPES,
+          admin: { description: 'Leave empty for supplements.' },
         },
-        {
-          label: 'How to use',
-          fields: [{ name: 'howToUse', type: 'textarea', admin: { rows: 5 } }],
-        },
-        {
-          label: 'Ingredients',
-          fields: [{ name: 'ingredients', type: 'textarea', admin: { rows: 5 } }],
-        },
+        { name: 'concerns', type: 'select', hasMany: true, options: CONCERNS },
       ],
     },
-    {
-      name: 'skinTypes',
-      type: 'select',
-      hasMany: true,
-      options: SKIN_TYPES,
-      admin: { description: 'Leave empty for supplements.' },
-    },
-    { name: 'concerns', type: 'select', hasMany: true, options: CONCERNS },
 
     // Sidebar
     {
@@ -154,13 +169,6 @@ export const Products: CollectionConfig = {
         description: 'Used in the web address. Leave empty to generate it from the name.',
       },
       hooks: { beforeValidate: [formatSlug('name')] },
-    },
-    {
-      name: 'category',
-      type: 'relationship',
-      relationTo: 'categories',
-      required: true,
-      admin: { position: 'sidebar' },
     },
     {
       name: 'stockStatus',

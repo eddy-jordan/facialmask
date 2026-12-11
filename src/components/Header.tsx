@@ -58,7 +58,7 @@ export function Header({
       >
         <div
           className={`glass mx-auto max-w-7xl overflow-hidden rounded-[1.4rem] transition-shadow duration-300 md:rounded-full ${
-            scrolled ? 'shadow-[0_16px_40px_-18px_rgba(66,23,95,0.45)]' : ''
+            scrolled ? 'shadow-[0_16px_40px_-18px_rgba(125,26,76,0.45)]' : ''
           }`}
         >
         <div className="flex h-14 items-center gap-3 px-3 md:h-16 md:px-5">
@@ -84,7 +84,7 @@ export function Header({
                   href={l.href}
                   className={`rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition ${
                     active
-                      ? 'bg-white/80 text-plum-800 shadow-[inset_0_1px_0_white,0_0_0_1px_rgba(199,160,232,0.5)]'
+                      ? 'bg-white/80 text-plum-800 shadow-[inset_0_1px_0_white,0_0_0_1px_rgba(244,163,196,0.5)]'
                       : 'text-ink/80 hover:bg-white/60 hover:text-plum-800'
                   }`}
                 >
@@ -105,7 +105,7 @@ export function Header({
                 name="q"
                 type="search"
                 placeholder="Search products"
-                className="h-10 w-56 rounded-full border border-white/90 bg-white/60 pl-10 pr-4 text-sm shadow-[inset_0_1px_2px_rgba(66,23,95,0.06),0_0_0_1px_rgba(199,160,232,0.4)] outline-none transition focus:w-64 focus:bg-white/90"
+                className="h-10 w-56 rounded-full border border-white/90 bg-white/60 pl-10 pr-4 text-sm shadow-[inset_0_1px_2px_rgba(125,26,76,0.06),0_0_0_1px_rgba(244,163,196,0.4)] outline-none transition focus:w-64 focus:bg-white/90"
               />
             </form>
             <Link
@@ -132,7 +132,7 @@ export function Header({
             >
               <BagIcon size={22} />
               {ready && count > 0 && (
-                  <span className="absolute right-0.5 top-0.5 flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full bg-gradient-to-br from-plum-500 to-plum-700 px-1 text-[0.65rem] font-bold text-white shadow-[0_2px_6px_rgba(90,31,128,0.5)]">
+                  <span className="absolute right-0.5 top-0.5 flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full bg-gradient-to-br from-plum-500 to-plum-700 px-1 text-[0.65rem] font-bold text-white shadow-[0_2px_6px_rgba(163,32,95,0.5)]">
                   {count > 99 ? '99+' : count}
                 </span>
               )}

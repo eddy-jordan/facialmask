@@ -10,9 +10,9 @@ import type { NavLink } from './Header'
 export function Footer({ settings, links }: { settings: StoreSetting; links: NavLink[] }) {
   const year = new Date().getFullYear()
   return (
-    <footer className="relative mt-24 overflow-hidden bg-gradient-to-br from-plum-900 via-plum-950 to-[#160721] text-plum-100">
+    <footer className="relative mt-24 overflow-hidden bg-gradient-to-br from-plum-900 via-plum-950 to-[#2a0615] text-plum-100">
       <div aria-hidden="true" className="drift pointer-events-none absolute -left-24 -top-32 h-96 w-96 rounded-full bg-plum-600/40 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-0 h-96 w-[28rem] rounded-full bg-[#d48bb0]/20 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-0 h-96 w-[28rem] rounded-full bg-[#f08cb5]/20 blur-3xl" />
       <div className="container-page relative grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div data-reveal="">
           <Logo inverted />

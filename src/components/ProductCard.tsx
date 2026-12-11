@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { mainImage, mainImageUrl, productKind, toCartItem } from '@/lib/product'
+import { mainImage, mainImageUrl, toCartItem } from '@/lib/product'
 import type { Product } from '@/payload-types'
 
 import { AddToCartButton } from './cart/AddToCartButton'
@@ -14,13 +14,12 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   const onSale = typeof product.compareAtPrice === 'number' && product.compareAtPrice > product.price
 
   return (
-    <article className="glass-soft shine group flex h-full flex-col rounded-[1.6rem] p-2 transition duration-300 hover:-translate-y-1 hover:shadow-[inset_0_1px_0_white,0_22px_44px_-20px_rgba(66,23,95,0.45)]">
+    <article className="glass-soft shine group flex h-full flex-col rounded-[1.6rem] p-2 transition duration-300 hover:-translate-y-1 hover:shadow-[inset_0_1px_0_white,0_22px_44px_-20px_rgba(125,26,76,0.45)]">
       <Link href={href} className="relative block aspect-square overflow-hidden rounded-[1.2rem]" tabIndex={-1} aria-hidden="true">
         <div className="absolute inset-0 transition duration-500 group-hover:scale-[1.03]">
           <ProductVisual
             src={mainImageUrl(product)}
             alt={mainImage(product)?.alt || product.name}
-            kind={productKind(product)}
             priority={priority}
           />
         </div>

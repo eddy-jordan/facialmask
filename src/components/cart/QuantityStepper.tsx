@@ -19,7 +19,7 @@ export function QuantityStepper({
   }`
   return (
     <div
-      className="inline-flex items-center overflow-hidden rounded-full border border-white/90 bg-white/70 shadow-[inset_0_1px_0_white,0_0_0_1px_rgba(199,160,232,0.45)]"
+      className="inline-flex items-center overflow-hidden rounded-full border border-white/90 bg-white/70 shadow-[inset_0_1px_0_white,0_0_0_1px_rgba(244,163,196,0.45)]"
       role="group"
       aria-label={`Quantity for ${label}`}
     >

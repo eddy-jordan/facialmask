@@ -6,8 +6,8 @@ export function LogoMark({ size = 36 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <defs>
         <linearGradient id="tfms-mark" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8a3fbf" />
-          <stop offset="1" stopColor="#42175f" />
+          <stop offset="0" stopColor="#e9679f" />
+          <stop offset="1" stopColor="#a3205f" />
         </linearGradient>
       </defs>
       <circle cx="20" cy="20" r="20" fill="url(#tfms-mark)" />
@@ -16,7 +16,7 @@ export function LogoMark({ size = 36 }: { size?: number }) {
         fill="#fff"
         opacity="0.95"
       />
-      <path d="M17 22.5a3.2 3.2 0 0 0 3 3" stroke="#a96ad6" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <path d="M17 22.5a3.2 3.2 0 0 0 3 3" stroke="#f4a3c4" strokeWidth="1.6" fill="none" strokeLinecap="round" />
       <path d="M30 8.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5Z" fill="#f2c6d6" />
     </svg>
   )

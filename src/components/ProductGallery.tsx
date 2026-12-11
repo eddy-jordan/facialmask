@@ -9,11 +9,9 @@ export type GalleryImage = { url: string; alt: string }
 export function ProductGallery({
   images,
   name,
-  kind,
 }: {
   images: GalleryImage[]
   name: string
-  kind: 'skincare' | 'supplement'
 }) {
   const [index, setIndex] = useState(0)
   const current = images[index]
@@ -25,7 +23,6 @@ export function ProductGallery({
         <ProductVisual
           src={current?.url}
           alt={current?.alt || name}
-          kind={kind}
           priority
           sizes="(min-width: 768px) 50vw, 100vw"
         />
@@ -39,12 +36,12 @@ export function ProductGallery({
               type="button"
               onClick={() => setIndex(i)}
               className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 transition ${
-                i === index ? 'border-plum-500 shadow-[0_6px_16px_-8px_rgba(90,31,128,0.7)]' : 'border-white/80 opacity-75 hover:opacity-100'
+                i === index ? 'border-plum-500 shadow-[0_6px_16px_-8px_rgba(163,32,95,0.7)]' : 'border-white/80 opacity-75 hover:opacity-100'
               }`}
               aria-label={`Show photo ${i + 1} of ${images.length}`}
               aria-current={i === index}
             >
-              <ProductVisual src={img.url} alt="" kind={kind} sizes="80px" />
+              <ProductVisual src={img.url} alt="" sizes="80px" />
             </button>
           ))}
         </div>

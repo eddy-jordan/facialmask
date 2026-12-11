@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#3a1757',
+  themeColor: '#5a1237',
 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {

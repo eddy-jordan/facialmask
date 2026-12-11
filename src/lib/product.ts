@@ -10,13 +10,15 @@ export function productCategory(product: Product): Category | null {
   return asObject<Category>(product.category)
 }
 
-/** Supplements get a capsule illustration; everything else is treated as skincare. */
-export function productKind(product: Product): CartItem['kind'] {
-  const slug = productCategory(product)?.slug ?? ''
-  return /supplement|vitamin|wellness/.test(slug) ? 'supplement' : 'skincare'
-}
-
 export type ProductImage = { url: string; alt: string }
+
+/** The photo for a category card: an upload, or a pasted Cloudinary link. */
+export function categoryImage(category: Category): ProductImage | null {
+  const uploaded = asObject<Media>(category.image)
+  if (uploaded?.url) return { url: uploaded.url, alt: uploaded.alt || category.name }
+  if (category.imageLink) return { url: category.imageLink, alt: category.name }
+  return null
+}
 
 /**
  * Every photo of a product, in display order: uploaded images first, then
@@ -28,8 +30,8 @@ export function productImages(product: Product): ProductImage[] {
     .filter((m): m is Media => !!m?.url)
     .map((m) => ({ url: m.url as string, alt: m.alt || product.name }))
   const linked = (product.imageLinks ?? [])
+    .map((link) => ({ url: link.url?.trim() ?? '', alt: link.alt || product.name }))
     .filter((link) => !!link.url)
-    .map((link) => ({ url: link.url, alt: link.alt || product.name }))
   return [...uploaded, ...linked]
 }
 
@@ -51,6 +53,5 @@ export function toCartItem(product: Product): Omit<CartItem, 'quantity'> {
     size: product.size ?? null,
     price: product.price,
     image: mainImageUrl(product),
-    kind: productKind(product),
   }
 }

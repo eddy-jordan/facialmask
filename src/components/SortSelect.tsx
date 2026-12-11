@@ -26,7 +26,7 @@ export function SortSelect({ value }: { value: string }) {
           const qs = next.toString()
           router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
         }}
-        className="rounded-full border border-white/90 bg-white/70 py-2 pl-3.5 pr-8 font-medium text-ink shadow-[0_0_0_1px_rgba(199,160,232,0.4)] outline-none focus:bg-white"
+        className="rounded-full border border-white/90 bg-white/70 py-2 pl-3.5 pr-8 font-medium text-ink shadow-[0_0_0_1px_rgba(244,163,196,0.4)] outline-none focus:bg-white"
       >
         {OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>

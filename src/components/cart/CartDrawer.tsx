@@ -80,7 +80,7 @@ export function CartDrawer() {
                     onClick={() => setDrawerOpen(false)}
                     className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl"
                   >
-                    <ProductVisual src={item.image} alt={item.name} kind={item.kind} sizes="80px" />
+                    <ProductVisual src={item.image} alt={item.name} sizes="80px" />
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col">
                     {item.brand && <p className="text-xs font-semibold uppercase tracking-wide text-plum-500">{item.brand}</p>}

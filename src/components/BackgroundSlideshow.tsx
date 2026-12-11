@@ -16,7 +16,7 @@ const wideUrl = (id: string) =>
  * Full-screen photo backdrop behind every storefront page, crossfading
  * between the images. Pure CSS (see `.bg-slideshow` in globals.css), so it
  * costs no JavaScript; with "reduce motion" switched on it shows the first
- * photo only. A plum veil on top keeps white text readable on every photo.
+ * photo only. A light pink veil on top keeps the dark text readable on every photo.
  */
 export function BackgroundSlideshow() {
   return (
